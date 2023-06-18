@@ -31,3 +31,22 @@
     ```
     compilerOptions.module="NodeNext"
     ```
+
+# 3. Set up coding style tools
+
+1. Install and configure ESLint for TypeScript.
+
+    ```
+    npm install --save-dev @typescript-eslint/parser @typescript-eslint/eslint-plugin eslint
+    ```
+
+    See also: https://typescript-eslint.io/getting-started
+2. Install prettier and its configs.
+
+# 4. Set up testing
+
+1. Install `jest`
+
+    ```
+    npm install --save-dev @types/jest ts-jest jest
+    ```
