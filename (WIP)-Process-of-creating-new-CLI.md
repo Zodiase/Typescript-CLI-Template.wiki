@@ -30,7 +30,7 @@
             "resolveJsonModule": true,
         },
         "files": [              // by whitelisting the files to include, you avoid the default TS behavior, which
-            "package.json"        // will include everything, resulting in `src` being included in both projects (bad)
+            "package.json"      // will include everything, resulting in `src` being included in both projects (bad)
         ]
     }
     ```
