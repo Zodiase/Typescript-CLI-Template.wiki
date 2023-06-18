@@ -5,7 +5,7 @@
 3. Configure engine requirements (`package.engines.node`).
 
     Also add `engine-strict=true` to `.npmrc`.
-4. With modern node, set `package.type="module"`.
+4. Do NOT set `package.type="module"`.
 
 # 2. Set up TypeScript
 
@@ -15,21 +15,41 @@
     ```
     npm install --save-dev @types/node typescript
     ```
-1. Source code will reside in `src`, while build output will go into `dist`.
+3. Source code will reside in `src`, while build output will go into `dist`.
+
+    There will be two `tsconfig.json` files, `./tsconfig.json` and `./src/tsconfig.json`.
+
+    Content of `./tsconfig.json`:
 
     ```
-    compilerOptions.rootDir="src"
-    compilerOptions.outDir="dist"
+    {
+        "compilerOptions": {
+            "rootDir": ".",
+            "outDir": ".",      // if out path for a file is same as its src path, nothing will be emitted
+            "composite": true,  // required on the dependency project for references to work
+            "resolveJsonModule": true,
+        },
+        "files": [              // by whitelisting the files to include, you avoid the default TS behavior, which
+          "package.json"        // will include everything, resulting in `src` being included in both projects (bad)
+        ]
+    }
     ```
-2. Enforce strict mode.
+
+    Content of `./src/tsconfig.json`:
 
     ```
-    compilerOptions.strict=true
-    ```
-3. Configure for node modules.
-
-    ```
-    compilerOptions.module="NodeNext"
+    {
+        "compilerOptions": {
+            "rootDir": ".",
+            "outDir": "../dist",
+            "module": "NodeNext",
+            "strict": true,
+            "resolveJsonModule": true,
+        },
+        "references": [
+            { "path": ".." }
+        ]
+    }
     ```
 
 # 3. Set up coding style tools
