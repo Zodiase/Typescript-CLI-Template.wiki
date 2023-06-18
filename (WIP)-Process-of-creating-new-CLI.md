@@ -54,14 +54,19 @@
 
 # 3. Set up coding style tools
 
-1. Install and configure ESLint for TypeScript.
+1. Install and configure ESLint for TypeScript and node.
 
     ```
-    npm install --save-dev @typescript-eslint/parser @typescript-eslint/eslint-plugin eslint
+    npm install --save-dev @typescript-eslint/parser @typescript-eslint/eslint-plugin eslint-plugin-node eslint
     ```
 
     See also: https://typescript-eslint.io/getting-started
 2. Install prettier and its configs.
+
+    ```
+    npm install --save-dev --save-exact prettier
+    npm install --save-dev @xch/prettier-config eslint-config-prettier
+    ```
 
 # 4. Set up testing
 
