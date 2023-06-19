@@ -68,6 +68,36 @@
     npm install --save-dev @xch/prettier-config eslint-config-prettier
     ```
 
+    Make these changes to `package.json`:
+
+    ```
+    package.prettier = "@xch/prettier-config"
+    ```
+
+    Create file `./.eslintrc.cjs`:
+
+    ```
+    module.exports = {
+        extends: ['eslint:recommended', 'prettier'],
+        env: {
+            node: true,
+            es2022: true,
+        },
+        root: true,
+    };
+    ```
+
+    Create file `./src/.eslintrc.cjs`:
+
+    ```
+    module.exports = {
+        extends: ['eslint:recommended', 'plugin:@typescript-eslint/recommended', 'prettier'],
+        parser: '@typescript-eslint/parser',
+        plugins: ['@typescript-eslint'],
+        root: false,
+    };
+    ```
+
 # 4. Set up testing
 
 1. Install `jest`
