@@ -71,7 +71,7 @@
     Make these changes to `package.json`:
 
     ```
-    package.prettier = "@xch/prettier-config"
+    package.prettier="@xch/prettier-config"
     ```
 
     Create file `./.eslintrc.cjs`:
@@ -104,4 +104,7 @@
 
     ```
     npm install --save-dev @types/jest ts-jest jest
+    npx ts-jest config:init
     ```
+
+    Set `package.scripts.test="jest"`.
